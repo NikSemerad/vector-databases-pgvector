@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg19
+    environment:
+      POSTGRES_DB: goodreads
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    # shared memory size:     
+    shm_size: 1gb
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

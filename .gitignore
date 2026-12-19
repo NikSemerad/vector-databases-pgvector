@@ -1,0 +1,8 @@
+*.code-workspace
+.DS_Store
+.idea
+.venv
+__pycache__/
+.env
+output
+.ruff_cache
